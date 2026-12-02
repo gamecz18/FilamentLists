@@ -5,10 +5,16 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [CatalogFilamentEntity::class], version = 1, exportSchema = false)
+@Database(
+    entities = [CatalogFilamentEntity::class, SpoolEntity::class, PrintJobEntity::class],
+    version = 2,
+    exportSchema = false
+)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun catalogDao(): CatalogDao
+    abstract fun spoolDao(): SpoolDao
+    abstract fun printJobDao(): PrintJobDao
 
     companion object {
         @Volatile
