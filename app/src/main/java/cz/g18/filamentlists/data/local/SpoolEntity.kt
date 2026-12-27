@@ -21,3 +21,19 @@ data class SpoolEntity(
     val openedAt: Long?,
     val createdAt: Long = System.currentTimeMillis()
 )
+
+fun CatalogFilamentEntity.toSpool(price: Double): SpoolEntity = SpoolEntity(
+    catalogId = id,
+    manufacturer = manufacturer,
+    name = name,
+    material = material,
+    colorHex = colorHex,
+    diameter = diameter,
+    totalWeight = weight,
+    remainingWeight = weight,
+    spoolWeight = spoolWeight,
+    price = price,
+    extruderTemp = extruderTemp,
+    bedTemp = bedTemp,
+    openedAt = null
+)
