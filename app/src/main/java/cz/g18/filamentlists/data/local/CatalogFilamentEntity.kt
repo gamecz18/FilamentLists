@@ -3,6 +3,7 @@ package cz.g18.filamentlists.data.local
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import cz.g18.filamentlists.data.MaterialDefaults
 import cz.g18.filamentlists.data.remote.CatalogFilamentDto
 
 @Entity(
@@ -25,6 +26,7 @@ data class CatalogFilamentEntity(
 
 fun CatalogFilamentDto.toEntity(): CatalogFilamentEntity? {
     if (id == null || manufacturer == null || name == null || material == null) return null
+    val defaults = MaterialDefaults.get(material)
     return CatalogFilamentEntity(
         id = id,
         manufacturer = manufacturer,
@@ -35,7 +37,7 @@ fun CatalogFilamentDto.toEntity(): CatalogFilamentEntity? {
         spoolWeight = spoolWeight,
         diameter = diameter ?: 1.75,
         colorHex = colorHex ?: colorHexes?.firstOrNull(),
-        extruderTemp = extruderTemp ?: extruderTempRange?.firstOrNull(),
-        bedTemp = bedTemp ?: bedTempRange?.firstOrNull()
+        extruderTemp = extruderTemp ?: extruderTempRange?.firstOrNull() ?: defaults?.extruderTemp,
+        bedTemp = bedTemp ?: bedTempRange?.firstOrNull() ?: defaults?.bedTemp
     )
 }
