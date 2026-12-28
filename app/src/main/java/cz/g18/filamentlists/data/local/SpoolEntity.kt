@@ -19,6 +19,7 @@ data class SpoolEntity(
     val extruderTemp: Int?,
     val bedTemp: Int?,
     val openedAt: Long?,
+    val lastDriedAt: Long? = null,
     val createdAt: Long = System.currentTimeMillis()
 )
 

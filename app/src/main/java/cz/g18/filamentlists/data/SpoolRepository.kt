@@ -18,6 +18,10 @@ class SpoolRepository(
     suspend fun updateSpool(spool: SpoolEntity) = spoolDao.update(spool)
     suspend fun deleteSpool(spool: SpoolEntity) = spoolDao.delete(spool)
 
+    suspend fun markOpened(spoolId: Long) = spoolDao.setOpenedAt(spoolId, System.currentTimeMillis())
+    suspend fun markDried(spoolId: Long) = spoolDao.setLastDriedAt(spoolId, System.currentTimeMillis())
+    suspend fun getDryingDue(before: Long) = spoolDao.getDryingDue(before)
+
     suspend fun recordPrint(spool: SpoolEntity, name: String, grams: Double) {
         val cost = calculatePrintCost(grams, spool.price, spool.totalWeight)
         printJobDao.recordPrint(
