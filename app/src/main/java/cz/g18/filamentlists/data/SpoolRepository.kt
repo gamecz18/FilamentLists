@@ -20,12 +20,22 @@ class SpoolRepository(
 
     suspend fun markOpened(spoolId: Long) = spoolDao.setOpenedAt(spoolId, System.currentTimeMillis())
     suspend fun markDried(spoolId: Long) = spoolDao.setLastDriedAt(spoolId, System.currentTimeMillis())
-    suspend fun getDryingDue(before: Long) = spoolDao.getDryingDue(before)
+
+    suspend fun getSpoolsToDry(now: Long): List<SpoolEntity> =
+        spoolDao.getOpened().filter { spool ->
+            val since = spool.lastDriedAt ?: spool.openedAt ?: return@filter false
+            val days = MaterialDefaults.getDryingDays(spool.material)
+            now - since > days * DAY_MS
+        }
 
     suspend fun recordPrint(spool: SpoolEntity, name: String, grams: Double) {
         val cost = calculatePrintCost(grams, spool.price, spool.totalWeight)
         printJobDao.recordPrint(
             PrintJobEntity(spoolId = spool.id, name = name, grams = grams, cost = cost)
         )
+    }
+
+    private companion object {
+        const val DAY_MS = 24L * 60 * 60 * 1000
     }
 }

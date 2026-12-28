@@ -26,14 +26,8 @@ interface SpoolDao {
     @Query("SELECT * FROM spool WHERE id = :id")
     fun getById(id: Long): Flow<SpoolEntity?>
 
-    @Query(
-        """
-        SELECT * FROM spool
-        WHERE openedAt IS NOT NULL
-        AND COALESCE(lastDriedAt, openedAt) < :before
-        """
-    )
-    suspend fun getDryingDue(before: Long): List<SpoolEntity>
+    @Query("SELECT * FROM spool WHERE openedAt IS NOT NULL")
+    suspend fun getOpened(): List<SpoolEntity>
 
     @Query("UPDATE spool SET openedAt = :time WHERE id = :id")
     suspend fun setOpenedAt(id: Long, time: Long)

@@ -21,5 +21,26 @@ object MaterialDefaults {
         "PVB" to MaterialTemps(210, 60)
     )
 
+    private val dryingDays = mapOf(
+        "PLA" to 60,
+        "PLA+" to 60,
+        "PLA-CF" to 45,
+        "PETG" to 30,
+        "PETG-CF" to 30,
+        "PCTG" to 30,
+        "ABS" to 45,
+        "ABS+" to 45,
+        "ASA" to 45,
+        "HIPS" to 45,
+        "PC" to 14,
+        "TPU" to 14,
+        "TPU-95A" to 14,
+        "PVB" to 14
+    )
+
+    private const val DEFAULT_DRYING_DAYS = 30
+
     fun get(material: String): MaterialTemps? = temps[material.uppercase()]
+
+    fun getDryingDays(material: String): Int = dryingDays[material.uppercase()] ?: DEFAULT_DRYING_DAYS
 }
